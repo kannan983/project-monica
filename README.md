@@ -94,7 +94,8 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 | ![Ambient home screen](docs/images/ui-ambient.jpg) | ![Info panel](docs/images/ui-panel.jpg) |
 
 - **Ambient:** full-screen wallpaper with a slow Ken Burns zoom and crossfade, clock, date and the M.O.N.I.C.A wordmark.
-- **Panel:** any remote key slides up System, Modules and Settings; Back or 15 s idle hides it.
+- **Panel:** any remote key slides up Apps, System, Modules and Settings; Back or 15 s idle hides it.
+- **Launcher:** M.O.N.I.C.A is the HOME screen — first thing after boot, Home button returns here, Back never exits.
 - **Wallpaper settings:** Rotate / Fixed, interval 1 · 5 · 15 · 60 min, Next. Saved across reboots.
 - **Wallpapers** live on the box (`/sdcard/Monica/wallpapers`), not in the app or repo — swap them without rebuilding.
 
@@ -107,7 +108,7 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 | Wallpaper settings (rotate/fixed, interval, next) | ✅ done |
 | Debloat (reversible) + operator app backup | ✅ done |
 | Core service (start on boot) + status API `:8765/status` | ✅ done |
-| M.O.N.I.C.A as default launcher + app row | ⏳ planned |
+| M.O.N.I.C.A as default launcher + Apps row | ✅ done |
 | Remote engine (custom keys, modes) | ⏳ planned |
 | MQTT | ⏳ planned |
 | Molink (Go laptop daemon) | ⏳ planned |
@@ -129,7 +130,7 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 
 **Phase 1 — Core**
 - [x] Foreground service that starts on boot + `GET :8765/status`
-- [ ] Set as default HOME launcher, app row (YouTube etc.)
+- [x] Default HOME launcher + Apps row (launch any TV app)
 - [ ] MQTT broker location (box vs laptop/VPS) + status topic
 
 **Phase 2 — Remote engine**

@@ -97,7 +97,7 @@ fun Home(wallDir: File?, prefs: SharedPreferences) {
     LaunchedEffect(panelOpen, lastKey) {
         if (panelOpen) { delay(PANEL_TIMEOUT_MS); panelOpen = false }
     }
-    BackHandler(enabled = panelOpen) { panelOpen = false }
+    BackHandler { panelOpen = false } // launcher: Back never leaves home
 
     val rootFocus = remember { FocusRequester() }
     LaunchedEffect(panelOpen) { if (!panelOpen) rootFocus.requestFocus() }
@@ -127,7 +127,7 @@ fun Home(wallDir: File?, prefs: SharedPreferences) {
 
         var dancing by remember { mutableStateOf(false) }
         LaunchedEffect(dancing) { if (dancing) { delay(4000); dancing = false } }
-        Brand(Modifier.align(Alignment.TopStart).padding(start = 56.dp, top = 36.dp), dancing)
+        Brand(Modifier.align(Alignment.TopStart).padding(start = 56.dp, top = 24.dp), dancing)
 
         AnimatedVisibility(
             visible = panelOpen,
@@ -205,12 +205,16 @@ private fun Ambient(now: LocalDateTime) {
 @Composable
 private fun Panel(now: LocalDateTime, wall: WallControls, onDance: () -> Unit) {
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { first.requestFocus() }
+    val appsFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     Column(
         Modifier.fillMaxWidth()
             .background(Color(0xCC0A0F18), RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-            .padding(horizontal = 48.dp, vertical = 24.dp)
+            .padding(horizontal = 48.dp, vertical = 20.dp)
     ) {
+        Section("Apps")
+        AppsRow(appsFocus)
+        Spacer(Modifier.height(12.dp))
         Section("System")
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Network", ipAddress() ?: "offline", "Ethernet / Wi-Fi", Modifier.focusRequester(first))
@@ -218,7 +222,7 @@ private fun Panel(now: LocalDateTime, wall: WallControls, onDance: () -> Unit) {
             Tile("Uptime", uptime(now), "since last boot")
             Tile("Memory", memoryText(), "available")
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
         Section("Modules")
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Room Hub", "—", "BLE sensors · soon")
@@ -227,7 +231,7 @@ private fun Panel(now: LocalDateTime, wall: WallControls, onDance: () -> Unit) {
             Tile("Alarm", "—", "light · sound · soon")
             Tile("Brain", "—", "on-box LLM · soon")
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
         Section("Settings")
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Wallpaper", wall.mode, "OK to switch rotate / fixed", onClick = wall.toggleMode)
@@ -246,7 +250,7 @@ private fun Section(title: String) =
 private fun RowScope.Tile(title: String, value: String, sub: String, modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     Card(
         onClick = onClick,
-        modifier = modifier.weight(1f).height(84.dp),
+        modifier = modifier.weight(1f).height(72.dp),
         colors = CardDefaults.colors(containerColor = Color.White.copy(alpha = .06f), focusedContainerColor = Color.White.copy(alpha = .16f)),
         border = CardDefaults.border(focusedBorder = Border(BorderStroke(2.dp, Accent))),
         scale = CardDefaults.scale(focusedScale = 1.04f),
@@ -254,7 +258,7 @@ private fun RowScope.Tile(title: String, value: String, sub: String, modifier: M
         Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
             Text(title, fontSize = 12.sp, color = Accent)
             Spacer(Modifier.height(2.dp))
-            Text(value, fontSize = 20.sp, color = Color.White, fontWeight = FontWeight.Medium, maxLines = 1)
+            Text(value, fontSize = 18.sp, color = Color.White, fontWeight = FontWeight.Medium, maxLines = 1)
             Text(sub, fontSize = 11.sp, color = Color.White.copy(alpha = .55f), maxLines = 1)
         }
     }

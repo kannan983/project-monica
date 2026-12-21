@@ -26,3 +26,6 @@ local.properties
 
 # raw photos (contain device serial label) and local screenshots
 media/
+
+# operator-specific package names (kept local)
+debloat-local.txt
