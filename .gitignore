@@ -1,0 +1,28 @@
+# AI tool folders
+.claude/
+.moai/
+.serena/
+memory/
+
+# deps/build
+.venv/
+venv/
+__pycache__/
+build/
+.gradle/
+*.apk
+
+# secrets
+.env
+*.pem
+pair_code.txt
+
+# operator backups (proprietary APKs)
+backup/
+
+# android local
+local.properties
+.kotlin/
+
+# raw photos (contain device serial label) and local screenshots
+media/

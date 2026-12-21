@@ -1,0 +1,8 @@
+#!/bin/sh
+# NetworkManager dispatcher: let the TV box (tvbox-shared on enp0s31f6) through
+# the FORWARD DROP policy set by Docker/Tailscale.
+# Install: sudo install -m 755 scripts/99-tvbox-forward /etc/NetworkManager/dispatcher.d/
+[ "$CONNECTION_ID" = "tvbox-shared" ] && [ "$2" = "up" ] || exit 0
+iptables -C FORWARD -i "$1" -j ACCEPT 2>/dev/null || iptables -I FORWARD 1 -i "$1" -j ACCEPT
+iptables -C FORWARD -o "$1" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null ||
+  iptables -I FORWARD 1 -o "$1" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
