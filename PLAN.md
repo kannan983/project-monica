@@ -27,7 +27,7 @@ Learning project: turn the ARRIS VIP7802 (operator box, Android TV 11, locked bo
 | 6 | **Services** | Background service on box: HTTP/MQTT API that the modules share | Yes, as normal app foreground service |
 | 8 | **Home AI gateway + guardrails** | All home AI requests go through MONICA: allow-listed tools, confirm risky actions, rate limits, audit log. Network side: box Wi-Fi AP for IoT; DNS/filtering on laptop/VPS | AI gateway: yes. Network gateway on box: only Wi-Fi hotspot (`cmd wifi start-softap`); no root → no iptables/DNS filtering on box |
 | 9 | **Direct hardware** | UART J5000, ESP32 companion wired to board, logic analyzer on test points | Observation/UART yes; driving board GPIO from Android no (no root) |
-| 10 | **Custom firmware** | Research boot chain, look for official unlock | Likely blocked: `vbmeta` locked, no OEM-unlock, user build. Only on an owned box |
+| 10 | **Custom firmware (future)** | After official unlock: root, own kernel/launcher, full CEC/GPIO/LED | Official unlock in progress. Today: `vbmeta` locked, user build |
 | 7 | **LLM assistant** | Ask/command via remote voice button or laptop: "turn on alarm", "what's the room temp", "wake my PC". LLM turns text into module actions (tool calls) | **Decided: on-box** — Ollama on Android or a custom runtime we build. Expect tiny models only (~0.5–1B) on 4 GB RAM, slow; benchmark first. Remote mic availability unverified |
 
 ## Hardware to get

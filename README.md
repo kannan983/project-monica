@@ -117,7 +117,7 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 | Brain (on-box LLM) | ⏳ planned |
 | Home AI gateway with guardrails | 🔬 research |
 | Direct hardware links to the board | 🔬 research |
-| Custom firmware | 🔬 research (likely blocked) |
+| Custom firmware | 🔮 future (after official unlock) |
 
 ## TO-DO
 
@@ -168,10 +168,11 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 - [ ] ESP32 wired to UART/test points as a hardware companion (sensors, relays, IR blaster)
 - [ ] Map GPIO / I2C test points with a logic analyzer
 
-**Phase 10 — Custom firmware (research)**
+**Future — Custom firmware & hardware changes**
+- [ ] Official bootloader unlock (in progress — current state: `vbmeta` locked, user build)
+- [ ] Custom firmware once unlocked: root, own kernel/launcher, full CEC/GPIO/LED access
 - [ ] Document the boot chain from the UART log
-- [ ] Check for any official unlock path (current state: `vbmeta` locked, no OEM-unlock option, user build)
-- [ ] Only on a box we own outright — operator/leased units stay stock
+- [ ] Hardware revisions as the board/setup changes
 
 ## Getting started
 
