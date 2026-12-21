@@ -38,7 +38,7 @@ A home hub built on a recycled operator Android TV box (ARRIS VIP7802). One box,
 
 ## Hardware
 
-ARRIS VIP7802 (sold by CommScope, deployed by du in the UAE). Android TV 11, verified boot locked, no root — everything here works through normal app + ADB access.
+ARRIS VIP7802 (sold by CommScope, deployed by TV operators). Android TV 11, verified boot locked, no root — everything here works through normal app + ADB access.
 
 ![Annotated PCB](docs/images/pcb-annotated.jpg)
 
@@ -115,6 +115,9 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 | Room Hub (BLE sensors) | ⏳ planned |
 | Light & alarm (ESP32 + LED) | ⏳ planned |
 | Brain (on-box LLM) | ⏳ planned |
+| Home AI gateway with guardrails | 🔬 research |
+| Direct hardware links to the board | 🔬 research |
+| Custom firmware | 🔬 research (likely blocked) |
 
 ## TO-DO
 
@@ -154,6 +157,22 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 - [ ] Measure power rails / consumption
 - [ ] Test micro-USB OTG
 
+**Phase 8 — Home AI gateway with guardrails**
+- [ ] M.O.N.I.C.A as the single gateway for every AI request in the home (laptop, phone, ESP32 nodes)
+- [ ] Guardrails: allow-listed tools/actions, confirm-before-act for risky actions, rate limits, audit log on the TV
+- [ ] Network side: box as Wi-Fi access point (tethering is supported) for an IoT network; filtering/DNS guardrails run on laptop/VPS (AdGuard Home), M.O.N.I.C.A is the control panel
+- [ ] Parental / time-based rules controlled from the remote
+
+**Phase 9 — Direct hardware**
+- [ ] UART console on J5000: boot log, bootloader messages
+- [ ] ESP32 wired to UART/test points as a hardware companion (sensors, relays, IR blaster)
+- [ ] Map GPIO / I2C test points with a logic analyzer
+
+**Phase 10 — Custom firmware (research)**
+- [ ] Document the boot chain from the UART log
+- [ ] Check for any official unlock path (current state: `vbmeta` locked, no OEM-unlock option, user build)
+- [ ] Only on a box we own outright — operator/leased units stay stock
+
 ## Getting started
 
 Requirements: Android SDK (`~/Android/Sdk`), JDK 17, `adb`, the box on the network with USB debugging enabled.
@@ -180,4 +199,4 @@ adb shell pm grant com.linhex.monica android.permission.READ_EXTERNAL_STORAGE
 
 ## Disclaimer
 
-Personal learning project. Not affiliated with ARRIS, CommScope, Vantiva, du or Google. The box is used through standard Android developer access only — no firmware modification, no DRM or security bypass. Operator firmware and apps are not included in this repos
+Personal learning project. Not affiliated with ARRIS, CommScope, Vantiva, any TV operator or Google. The box is used through standard Android developer access only — no firmware modification, no DRM or security bypass. Operator firmware and apps are not included in this repos
