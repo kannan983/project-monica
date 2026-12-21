@@ -50,6 +50,7 @@ import java.time.format.DateTimeFormatter
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MonicaService.start(this)
         @Suppress("DEPRECATION") // adb push wallpapers to /sdcard/Monica/wallpapers
         val wallDir = File(android.os.Environment.getExternalStorageDirectory(), "Monica/wallpapers")
         setContent {

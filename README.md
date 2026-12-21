@@ -106,7 +106,7 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 | Info panel on demand (remote OK, auto-hide) | ✅ done |
 | Wallpaper settings (rotate/fixed, interval, next) | ✅ done |
 | Debloat (reversible) + operator app backup | ✅ done |
-| Core service (start on boot) | ⏳ next |
+| Core service (start on boot) + status API `:8765/status` | ✅ done |
 | M.O.N.I.C.A as default launcher + app row | ⏳ planned |
 | Remote engine (custom keys, modes) | ⏳ planned |
 | MQTT | ⏳ planned |
@@ -128,7 +128,7 @@ M.O.N.I.C.A 💃 Calm by default, information only when needed.
 - [x] Fix box internet/clock via laptop NAT
 
 **Phase 1 — Core**
-- [ ] Foreground service that starts on boot
+- [x] Foreground service that starts on boot + `GET :8765/status`
 - [ ] Set as default HOME launcher, app row (YouTube etc.)
 - [ ] MQTT broker location (box vs laptop/VPS) + status topic
 
