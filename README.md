@@ -198,6 +198,10 @@ adb shell pm grant com.linhex.monica android.permission.READ_EXTERNAL_STORAGE
 | `scripts/` | PCB annotation, NetworkManager forward rule |
 | `PLAN.md` · `HARDWARE.md` | plan, decisions, board notes |
 
+## What M.O.N.I.C.A becomes
+
+A full open-source ecosystem that lives under your TV: one box, one remote, running your home locally with a guardrailed AI at its core. Licensed under GPL-3.0, so every improvement stays open for the next box that would otherwise become e-waste.
+
 ## Disclaimer
 
 Personal learning project. Not affiliated with ARRIS, CommScope, Vantiva, any TV operator or Google. The box is used through standard Android developer access only — no firmware modification, no DRM or security bypass. Operator firmware and apps are not included in this repos
